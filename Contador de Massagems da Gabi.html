@@ -1,0 +1,87 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contagem de massagens da Gabi</title>
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #fff;
+      text-align: center;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+    #counter {
+      font-size: 3rem;
+      font-weight: bold;
+      margin: 20px 0;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 15px 30px;
+      border-radius: 20px;
+    }
+    #reader {
+      width: 90%;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      background: #ff6f91;
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff4f70;
+    }
+  </style>
+</head>
+<body>
+  <h1>💆‍♀️ Contagem de massagens da Gabi 💆‍♀️</h1>
+  <div id="counter">0</div>
+  <div id="reader"></div>
+  <button onclick="resetCounter()">🔄 Resetar Contagem</button>  <script>
+    // Recupera valor salvo no navegador
+    let count = localStorage.getItem("massageCount") || 0;
+    document.getElementById("counter").innerText = count;
+
+    function updateCounter() {
+      count++;
+      localStorage.setItem("massageCount", count);
+      document.getElementById("counter").innerText = count;
+    }
+
+    function resetCounter() {
+      count = 0;
+      localStorage.setItem("massageCount", count);
+      document.getElementById("counter").innerText = count;
+    }
+
+    // Inicia o leitor de QR Code
+    function onScanSuccess(decodedText) {
+      updateCounter();
+      alert("🎉 Massagem registrada! Código: " + decodedText);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      let html5QrcodeScanner = new Html5QrcodeScanner(
+        "reader",
+        { fps: 10, qrbox: 250 }
+      );
+      html5QrcodeScanner.render(onScanSuccess);
+    });
+  </script></body>
+</html>
